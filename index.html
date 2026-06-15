@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WanderNest Travels | Luxury Travel & Curated Experiences</title>
+    <meta name="description" content="Premium travel agency offering luxury tours, family vacations, and adventure travel to worldwide destinations.">
+    
+    <!-- Google Fonts: Poppins for Headings, Inter for Body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons (Lightweight icon set) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        /* ==========================================================================
+           CSS DESIGN SYSTEM & VARIABLES
+           ========================================================================== */
+        :root {
+            /* Color Palette */
+            --primary-navy: #0A2342;
+            --primary-gold: #D4AF37;
+            --primary-gold-hover: #b5952f;
+            --bg-white: #FFFFFF;
+            --bg-light: #F8F9FA;
+            --bg-section: #f0f4f8;
+            --text-dark: #1A1A1A;
+            --text-muted: #666666;
+            --border-color: #E5E7EB;
+            
+            /* Typography */
+            --font-heading: 'Poppins', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            
+            /* Spacing & Layout */
+            --section-padding: 100px 0;
+            --container-width: 1280px;
+            
+            /* Effects */
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 30px -5px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.18);
+        }
+
+        /* Dark Mode Variables */
+        body.dark-mode {
+            --primary-navy: #1A365D;
+            --bg-white: #0F172A;
+            --bg-light: #1E293B;
+            --bg-section: #0B1120;
+            --text-dark: #F8F9FA;
+            --text-muted: #94A3B8;
+            --border-color: #334155;
+            --glass-bg: rgba(15, 23, 42, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.05);
+            --shadow-md: 0 10px 30px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ==========================================================================
+           RESET & GLOBAL STYLES
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-dark);
+            background-color: var(--bg-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--primary-navy);
+        }
+
+        body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode h4 {
+            color: var(--bg-white);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title span {
+            color: var(--primary-gold);
+            font-family: var(--font-heading);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-family: var(--font-heading);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-gold);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-gold-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+            color: #fff;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-navy);
+            color: var(--primary-navy);
+        }
+
+        body.dark-mode .btn-outline {
+            border-color: var(--bg-white);
+            color: var(--bg-white);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-navy);
+            color: #fff;
+        }
+
+        body.dark-mode .btn-outline:hover {
+            background-color: var(--bg-white);
+            color: var(--primary-navy);
+        }
+
+        /* ==========================================================================
+           CUSTOM CURSOR & LOADER
+           ========================================================================== */
+        @media (pointer: fine) {
+            .cursor-dot {
+                width: 8px;
+                height: 8px;
+                background-color: var(--primary-gold);
+                border-radius: 50%;
+                position: fixed;
+                top: 0;
+                left: 0;
+                transform: translate(-50%, -50%);
+                pointer-events: none;
+                z-index: 9999;
+                transition: opacity 0.3s;
+            }
+            .cursor-outline {
+                width: 40px;
+                height: 40px;
+                border: 1px solid rgba(212, 175, 55, 0.5);
+                border-radius: 50%;
+                position: fixed;
+                top: 0;
+                left: 0;
+                transform: translate(-50%, -50%);
+                pointer-events: none;
+                z-index: 9998;
+                transition: transform 0.15s ease-out, opacity 0.3s;
+            }
+        }
+
+        .loader-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: var(--primary-navy);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255,255,255,0.1);
+            border-radius: 50%;
+            border-top-color: var(--primary-gold);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ==========================================================================
+           HEADER & NAVIGATION
+           ========================================================================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 12px 0;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: var(--shadow-sm);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        header.scrolled .logo {
+            color: var(--primary-navy);
+        }
+        body.dark-mode header.scrolled .logo {
+            color: var(--bg-white);
+        }
+
+        .logo i {
+            color: var(--primary-gold);
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            font-weight: 500;
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        header.scrolled .nav-links a {
+            color: var(--text-dark);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        header.scrolled .theme-toggle {
+            color: var(--text-dark);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        header.scrolled .mobile-menu-btn {
+            color: var(--text-dark);
+        }
+
+        /* ==========================================================================
+           HERO SECTION
+           ========================================================================== */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&q=80&w=2000') center/cover no-repeat;
+            z-index: 1;
+            transform: scale(1);
+            animation: zoomOut 20s linear infinite alternate;
+        }
+
+        @keyframes zoomOut {
+            from { transform: scale(1.05); }
+            to { transform: scale(1); }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(10, 35, 66, 0.6) 0%, rgba(10, 35, 66, 0.2) 50%, rgba(0, 0, 0, 0.7) 100%);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            color: #fff;
+            max-width: 900px;
+            padding: 0 20px;
+            margin-top: -50px; /* Offset for search bar */
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--primary-gold);
+            margin-bottom: 20px;
+            display: block;
+            animation: slideUp 1s ease forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            color: #fff;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            animation: slideUp 1s ease 0.2s forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: slideUp 1s ease 0.4s forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        /* Search Bar */
+        .search-container {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 4;
+            width: 90%;
+            max-width: 1100px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 25px 40px;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            border: 1px solid var(--glass-border);
+            animation: slideUp 1s ease 0.6s forwards;
+            opacity: 0;
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: 2fr 1.5fr 1.5fr 1fr auto;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .search-field {
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--border-color);
+            padding-right: 20px;
+        }
+
+        .search-field:last-of-type {
+            border-right: none;
+        }
+
+        .search-field label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .search-field label i {
+            color: var(--primary-gold);
+        }
+
+        .search-field input, .search-field select {
+            border: none;
+            background: transparent;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            color: var(--text-muted);
+            outline: none;
+            width: 100%;
+        }
+
+        body.dark-mode .search-field input, body.dark-mode .search-field select {
+            color: var(--bg-white);
+        }
+        body.dark-mode .search-field input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-btn {
+            height: 100%;
+            width: 100%;
+            border-radius: 12px;
+            font-size: 1rem;
+            padding: 0 30px;
+        }
+
+        /* ==========================================================================
+           PARTNERS / TRUSTED BY
+           ========================================================================== */
+        .partners {
+            padding: 60px 0;
+            background-color: var(--bg-light);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .partners-track {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            opacity: 0.6;
+        }
+
+        .partner-logo {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            filter: grayscale(100%);
+        }
+
+        .partner-logo:hover {
+            filter: grayscale(0%);
+            color: var(--primary-navy);
+            opacity: 1;
+        }
+
+        body.dark-mode .partner-logo:hover {
+            color: var(--bg-white);
+        }
+
+        /* ==========================================================================
+           DESTINATIONS SECTION
+           ========================================================================== */
+        .destinations {
+            padding: var(--section-padding);
+        }
+
+        .dest-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 25px;
+            grid-auto-rows: 250px;
+        }
+
+        .dest-card {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .dest-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-5px);
+        }
+
+        .dest-card.large { grid-column: span 8; grid-row: span 2; }
+        .dest-card.medium { grid-column: span 4; grid-row: span 2; }
+        .dest-card.small { grid-column: span 4; grid-row: span 1; }
+
+        .dest-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .dest-card:hover .dest-img {
+            transform: scale(1.08);
+        }
+
+        .dest-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px 25px;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .dest-info h3 {
+            color: #fff;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .dest-info p {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.8);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .dest-rating {
+            background: var(--primary-gold);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* ==========================================================================
+           FEATURED TOURS SECTION
+           ========================================================================== */
+        .tours {
+            padding: var(--section-padding);
+            background-color: var(--bg-section);
+        }
+
+        .tours-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .tour-card {
+            background: var(--bg-white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .tour-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .tour-img-wrap {
+            position: relative;
+            height: 240px;
+            overflow: hidden;
+        }
+
+        .tour-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .tour-card:hover .tour-img-wrap img {
+            transform: scale(1.1);
+        }
+
+        .tour-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(10, 35, 66, 0.9);
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            backdrop-filter: blur(4px);
+        }
+
+        .tour-content {
+            padding: 25px;
+        }
+
+        .tour-location {
+            color: var(--primary-gold);
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tour-title {
+            font-size: 1.25rem;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .tour-features {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .feature i {
+            color: var(--primary-navy);
+            font-size: 1.1rem;
+        }
+        body.dark-mode .feature i { color: var(--bg-white); }
+
+        .tour-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tour-price {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tour-price span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .tour-price strong {
+            font-size: 1.4rem;
+            color: var(--primary-navy);
+            font-family: var(--font-heading);
+        }
+        body.dark-mode .tour-price strong { color: var(--primary-gold); }
+
+        /* ==========================================================================
+           WHY CHOOSE US & STATS
+           ========================================================================== */
+        .why-us {
+            padding: var(--section-padding);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature-box {
+            text-align: center;
+            padding: 40px 25px;
+            border-radius: 16px;
+            background: var(--bg-section);
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .feature-box:hover {
+            background: var(--bg-white);
+            border-color: var(--primary-gold);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--primary-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 20px;
+            transition: var(--transition);
+        }
+
+        .feature-box:hover .feature-icon {
+            background: var(--primary-gold);
+            color: #fff;
+        }
+
+        .feature-box h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .feature-box p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Stats Section */
+        .stats {
+            background: linear-gradient(rgba(10, 35, 66, 0.9), rgba(10, 35, 66, 0.9)), url('https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&q=80&w=1600') fixed center/cover;
+            padding: 80px 0;
+            color: #fff;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item i {
+            font-size: 2.5rem;
+            color: var(--primary-gold);
+            margin-bottom: 15px;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+
+        /* ==========================================================================
+           TESTIMONIALS
+           ========================================================================== */
+        .testimonials {
+            padding: var(--section-padding);
+            background-color: var(--bg-section);
+            overflow: hidden;
+        }
+
+        .testi-slider {
+            display: flex;
+            gap: 30px;
+            padding: 20px 0;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none; /* Firefox */
+        }
+        .testi-slider::-webkit-scrollbar {
+            display: none; /* Chrome */
+        }
+
+        .testi-card {
+            min-width: 400px;
+            background: var(--bg-white);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            scroll-snap-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .quote-icon {
+            color: rgba(212, 175, 55, 0.2);
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .testi-text {
+            font-size: 1.05rem;
+            font-style: italic;
+            margin-bottom: 30px;
+            color: var(--text-dark);
+            line-height: 1.8;
+        }
+
+        .testi-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .testi-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .user-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 2px;
+        }
+
+        .user-info p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .stars {
+            color: var(--primary-gold);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        /* ==========================================================================
+           BLOG & NEWSLETTER
+           ========================================================================== */
+        .blog {
+            padding: var(--section-padding);
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .blog-card {
+            border-radius: 16px;
+            overflow: hidden;
+            background: var(--bg-white);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .blog-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .blog-img {
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .blog-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .blog-card:hover .blog-img img {
+            transform: scale(1.05);
+        }
+
+        .blog-content {
+            padding: 25px;
+        }
+
+        .blog-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .blog-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .read-more {
+            color: var(--primary-gold);
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .read-more:hover { gap: 10px; }
+
+        /* Newsletter */
+        .newsletter {
+            padding: 80px 0;
+            background-color: var(--primary-navy);
+            color: #fff;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&q=80&w=1600') center/cover;
+            opacity: 0.1;
+        }
+
+        .nl-container {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .nl-container h2 {
+            color: #fff;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .nl-form {
+            display: flex;
+            margin-top: 30px;
+            background: #fff;
+            padding: 8px;
+            border-radius: 50px;
+        }
+
+        .nl-form input {
+            flex: 1;
+            border: none;
+            padding: 0 20px;
+            border-radius: 50px;
+            outline: none;
+            font-family: var(--font-body);
+            font-size: 1rem;
+        }
+
+        .nl-form button {
+            border-radius: 50px;
+            padding: 15px 30px;
+        }
+
+        /* ==========================================================================
+           FOOTER
+           ========================================================================== */
+        footer {
+            background-color: #051424; /* Darker navy */
+            color: #fff;
+            padding: 80px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .footer-logo i { color: var(--primary-gold); }
+
+        .footer-about {
+            color: #A0AABF;
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary-gold);
+            transform: translateY(-3px);
+        }
+
+        .footer-title {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            color: #fff;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 40px; height: 2px;
+            background: var(--primary-gold);
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #A0AABF;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-gold);
+            transform: translateX(5px);
+        }
+
+        .contact-info li {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: #A0AABF;
+            font-size: 0.95rem;
+        }
+        .contact-info i {
+            color: var(--primary-gold);
+            font-size: 1.2rem;
+            margin-top: 3px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #A0AABF;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* ==========================================================================
+           FLOATING ELEMENTS & ANIMATIONS
+           ========================================================================== */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-navy);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 99;
+            border: 2px solid var(--primary-gold);
+        }
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .back-to-top:hover {
+            background: var(--primary-gold);
+            transform: translateY(-5px);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 95px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: #25D366;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: var(--shadow-md);
+            z-index: 99;
+            transition: var(--transition);
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Scroll Reveal Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+
+        /* ==========================================================================
+           RESPONSIVE DESIGN
+           ========================================================================== */
+        @media (max-width: 1024px) {
+            .hero-title { font-size: 3.5rem; }
+            .search-form { grid-template-columns: 1fr 1fr; }
+            .search-field:nth-child(2) { border-right: none; }
+            .search-btn { grid-column: span 2; padding: 15px; }
+            
+            .dest-card.large { grid-column: span 12; }
+            .dest-card.medium, .dest-card.small { grid-column: span 6; }
+            
+            .tours-grid, .features-grid, .stats-grid, .blog-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            :root { --section-padding: 60px 0; }
+            .hero-title { font-size: 2.5rem; }
+            
+            .nav-links, .nav-actions .btn { display: none; }
+            .mobile-menu-btn { display: block; }
+            
+            .search-form { grid-template-columns: 1fr; gap: 15px; }
+            .search-field { border-right: none; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+            .search-btn { grid-column: span 1; }
+            .search-container { position: relative; bottom: 0; transform: none; left: 0; width: 100%; margin-top: 30px; }
+            .hero-content { margin-top: 0; padding-top: 100px; }
+            
+            .dest-card.medium, .dest-card.small { grid-column: span 12; }
+            .tours-grid, .features-grid, .stats-grid, .blog-grid, .footer-grid { grid-template-columns: 1fr; }
+            
+            .testi-card { min-width: 300px; padding: 25px; }
+            .footer-bottom { flex-direction: column; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div class="loader-wrapper" id="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Custom Cursor (Hidden on touch devices via CSS) -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-outline" id="cursor-outline"></div>
+
+    <!-- Header Navigation -->
+    <header id="header">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="ph-fill ph-paper-plane-tilt"></i>
+                RoyTravel
+            </a>
+            
+            <nav class="nav-links">
+                <a href="#home" class="active">Home</a>
+                <a href="#destinations">Destinations</a>
+                <a href="#tours">Packages</a>
+                <a href="#about">About Us</a>
+                <a href="#blog">Blog</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-btn" aria-label="Toggle Dark Mode">
+                    <i class="ph ph-moon"></i>
+                </button>
+                <a href="#contact" class="btn btn-primary">Book Now</a>
+                <button class="mobile-menu-btn">
+                    <i class="ph ph-list"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="hero-subtitle">Elevate Your Journey</span>
+            <h1 class="hero-title">Discover The World's Best Kept Secrets</h1>
+            <p class="hero-desc">Experience unparalleled luxury, breathtaking landscapes, and curated itineraries designed exclusively for the modern traveler.</p>
+            
+            <!-- Floating Search Bar -->
+            <div class="search-container">
+                <form class="search-form">
+                    <div class="search-field">
+                        <label><i class="ph ph-map-pin"></i> Destination</label>
+                        <input type="text" placeholder="Where do you want to go?">
+                    </div>
+                    <div class="search-field">
+                        <label><i class="ph ph-calendar-blank"></i> Check In</label>
+                        <input type="text" placeholder="Add dates" onfocus="(this.type='date')" onblur="(this.type='text')">
+                    </div>
+                    <div class="search-field">
+                        <label><i class="ph ph-calendar-blank"></i> Check Out</label>
+                        <input type="text" placeholder="Add dates" onfocus="(this.type='date')" onblur="(this.type='text')">
+                    </div>
+                    <div class="search-field">
+                        <label><i class="ph ph-users"></i> Guests</label>
+                        <select>
+                            <option>1 Guest</option>
+                            <option selected>2 Guests</option>
+                            <option>3 Guests</option>
+                            <option>4+ Guests</option>
+                        </select>
+                    </div>
+                    <button type="button" class="btn btn-primary search-btn">Explore</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trusted By / Partners -->
+    <div class="partners">
+        <div class="container">
+            <div class="partners-track">
+                <div class="partner-logo"><i class="ph-fill ph-airplane-in-flight"></i> Emirates</div>
+                <div class="partner-logo"><i class="ph-fill ph-building"></i> Marriott</div>
+                <div class="partner-logo"><i class="ph-fill ph-shield-check"></i> Allianz Travel</div>
+                <div class="partner-logo"><i class="ph-fill ph-star"></i> Tripadvisor</div>
+                <div class="partner-logo"><i class="ph-fill ph-ticket"></i> Expedia Group</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popular Destinations -->
+    <section class="destinations" id="destinations">
+        <div class="container">
+            <div class="section-title reveal">
+                <span>Top Trending</span>
+                <h2>Popular Destinations</h2>
+                <p>Explore our highly curated selection of the world's most sought-after locations, tailored for unforgettable experiences.</p>
+            </div>
+
+            <div class="dest-grid">
+                <div class="dest-card large reveal delay-1">
+                    <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&q=80&w=1200" alt="Maldives" class="dest-img" loading="lazy">
+                    <div class="dest-overlay">
+                        <div class="dest-info">
+                            <h3>The Maldives</h3>
+                            <p><i class="ph-fill ph-map-pin"></i> Indian Ocean</p>
+                        </div>
+                        <div class="dest-rating"><i class="ph-fill ph-star"></i> 4.9</div>
+                    </div>
+                </div>
+
+                <div class="dest-card small reveal delay-2">
+                    <img src="https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&q=80&w=800" alt="Switzerland" class="dest-img" loading="lazy">
+                    <div class="dest-overlay">
+                        <div class="dest-info">
+                            <h3>Swiss Alps</h3>
+                            <p><i class="ph-fill ph-map-pin"></i> Switzerland</p>
+                        </div>
+                        <div class="dest-rating"><i class="ph-fill ph-star"></i> 4.8</div>
+                    </div>
+                </div>
+
+                <div class="dest-card small reveal delay-3">
+                    <img src="https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&q=80&w=800" alt="Kyoto" class="dest-img" loading="lazy">
+                    <div class="dest-overlay">
+                        <div class="dest-info">
+                            <h3>Kyoto</h3>
+                            <p><i class="ph-fill ph-map-pin"></i> Japan</p>
+                        </div>
+                        <div class="dest-rating"><i class="ph-fill ph-star"></i> 4.7</div>
+                    </div>
+                </div>
+
+                <div class="dest-card medium reveal delay-1">
+                    <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&q=80&w=800" alt="Santorini" class="dest-img" loading="lazy">
+                    <div class="dest-overlay">
+                        <div class="dest-info">
+                            <h3>Santorini</h3>
+                            <p><i class="ph-fill ph-map-pin"></i> Greece</p>
+                        </div>
+                        <div class="dest-rating"><i class="ph-fill ph-star"></i> 4.9</div>
+                    </div>
+                </div>
+
+                <div class="dest-card medium reveal delay-2">
+                    <img src="https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&q=80&w=800" alt="Dubai" class="dest-img" loading="lazy">
+                    <div class="dest-overlay">
+                        <div class="dest-info">
+                            <h3>Dubai</h3>
+                            <p><i class="ph-fill ph-map-pin"></i> UAE</p>
+                        </div>
+                        <div class="dest-rating"><i class="ph-fill ph-star"></i> 4.8</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Tour Packages -->
+    <section class="tours" id="tours">
+        <div class="container">
+            <div class="section-title reveal">
+                <span>Exclusive Packages</span>
+                <h2>Featured Tours</h2>
+                <p>Carefully crafted itineraries providing the perfect balance of adventure, relaxation, and cultural immersion.</p>
+            </div>
+
+            <div class="tours-grid">
+                <!-- Tour 1 -->
+                <div class="tour-card reveal delay-1">
+                    <div class="tour-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&q=80&w=800" alt="Bali" loading="lazy">
+                        <div class="tour-badge">Best Seller</div>
+                    </div>
+                    <div class="tour-content">
+                        <div class="tour-location"><i class="ph-fill ph-map-pin"></i> Bali, Indonesia</div>
+                        <h3 class="tour-title">Bali Spiritual & Wellness Retreat</h3>
+                        <div class="tour-features">
+                            <span class="feature"><i class="ph ph-clock"></i> 7 Days</span>
+                            <span class="feature"><i class="ph ph-users"></i> Max 10</span>
+                            <span class="feature"><i class="ph ph-bed"></i> 5 Star</span>
+                        </div>
+                        <div class="tour-footer">
+                            <div class="tour-price">
+                                <span>From</span>
+                                <strong>$1,850</strong>
+                            </div>
+                            <a href="#" class="btn btn-outline">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour 2 -->
+                <div class="tour-card reveal delay-2">
+                    <div class="tour-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&q=80&w=800" alt="Paris" loading="lazy">
+                        <div class="tour-badge">Romantic</div>
+                    </div>
+                    <div class="tour-content">
+                        <div class="tour-location"><i class="ph-fill ph-map-pin"></i> Paris, France</div>
+                        <h3 class="tour-title">Parisian Romance & Culinary Tour</h3>
+                        <div class="tour-features">
+                            <span class="feature"><i class="ph ph-clock"></i> 5 Days</span>
+                            <span class="feature"><i class="ph ph-users"></i> Couples</span>
+                            <span class="feature"><i class="ph ph-fork-knife"></i> Gourmet</span>
+                        </div>
+                        <div class="tour-footer">
+                            <div class="tour-price">
+                                <span>From</span>
+                                <strong>$2,400</strong>
+                            </div>
+                            <a href="#" class="btn btn-outline">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour 3 -->
+                <div class="tour-card reveal delay-3">
+                    <div class="tour-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&q=80&w=800" alt="Serengeti" loading="lazy">
+                        <div class="tour-badge">Adventure</div>
+                    </div>
+                    <div class="tour-content">
+                        <div class="tour-location"><i class="ph-fill ph-map-pin"></i> Serengeti, Tanzania</div>
+                        <h3 class="tour-title">Luxury Safari & Wildlife Expedition</h3>
+                        <div class="tour-features">
+                            <span class="feature"><i class="ph ph-clock"></i> 10 Days</span>
+                            <span class="feature"><i class="ph ph-jeep"></i> Safari</span>
+                            <span class="feature"><i class="ph ph-camera"></i> Guided</span>
+                        </div>
+                        <div class="tour-footer">
+                            <div class="tour-price">
+                                <span>From</span>
+                                <strong>$4,200</strong>
+                            </div>
+                            <a href="#" class="btn btn-outline">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 50px;" class="reveal">
+                <a href="#" class="btn btn-primary">View All Packages <i class="ph ph-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-us" id="about">
+        <div class="container">
+            <div class="section-title reveal">
+                <span>The WanderNest Advantage</span>
+                <h2>Why Travel With Us?</h2>
+                <p>We don't just book trips; we architect unforgettable experiences with meticulous attention to detail and a commitment to excellence.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-box reveal delay-1">
+                    <div class="feature-icon"><i class="ph ph-crown"></i></div>
+                    <h3>Luxury Tailored</h3>
+                    <p>Every itinerary is highly customized to meet your specific desires, preferences, and style of travel.</p>
+                </div>
+                <div class="feature-box reveal delay-2">
+                    <div class="feature-icon"><i class="ph ph-globe-hemisphere-west"></i></div>
+                    <h3>Global Expertise</h3>
+                    <p>Our travel architects possess first-hand knowledge of the world's most exclusive and hidden destinations.</p>
+                </div>
+                <div class="feature-box reveal delay-3">
+                    <div class="feature-icon"><i class="ph ph-headset"></i></div>
+                    <h3>24/7 Concierge</h3>
+                    <p>Enjoy absolute peace of mind with our dedicated support team available around the clock during your trip.</p>
+                </div>
+                <div class="feature-box reveal delay-1">
+                    <div class="feature-icon"><i class="ph ph-handshake"></i></div>
+                    <h3>Trusted Partners</h3>
+                    <p>We leverage our elite network to secure VIP perks, upgrades, and exclusive access for our clients.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Animated Statistics -->
+    <section class="stats" id="stats">
+        <div class="container">
+            <div class="stats-grid" id="counter-section">
+                <div class="stat-item">
+                    <i class="ph-fill ph-users"></i>
+                    <div class="stat-number" data-target="10000">0</div>
+                    <div class="stat-label">Happy Travelers</div>
+                </div>
+                <div class="stat-item">
+                    <i class="ph-fill ph-map-pin-line"></i>
+                    <div class="stat-number" data-target="150">0</div>
+                    <div class="stat-label">Destinations</div>
+                </div>
+                <div class="stat-item">
+                    <i class="ph-fill ph-certificate"></i>
+                    <div class="stat-number" data-target="15">0</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-item">
+                    <i class="ph-fill ph-star"></i>
+                    <div class="stat-number" data-target="98">0</div>
+                    <div class="stat-label">Satisfaction Rate %</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title reveal">
+                <span>Client Stories</span>
+                <h2>What Our Travelers Say</h2>
+            </div>
+
+            <div class="testi-slider reveal">
+                <div class="testi-card">
+                    <i class="ph-fill ph-quotes align-left quote-icon"></i>
+                    <p class="testi-text">"WanderNest completely redefined luxury travel for our anniversary. The private villa in Santorini was beyond words, and every transfer was seamless. Worth every penny."</p>
+                    <div class="testi-user">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=150" alt="Sarah J." class="testi-avatar">
+                        <div class="user-info">
+                            <h4>Sarah Jenkins</h4>
+                            <p>New York, USA</p>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testi-card">
+                    <i class="ph-fill ph-quotes align-left quote-icon"></i>
+                    <p class="testi-text">"As a frequent business traveler, I rarely get impressed. But the 10-day safari they planned for my family was impeccably executed. True professionals who care about details."</p>
+                    <div class="testi-user">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150" alt="Michael C." class="testi-avatar">
+                        <div class="user-info">
+                            <h4>Michael Chen</h4>
+                            <p>London, UK</p>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testi-card">
+                    <i class="ph-fill ph-quotes align-left quote-icon"></i>
+                    <p class="testi-text">"From the moment we landed in Tokyo, we felt treated like VIPs. The exclusive cultural experiences they arranged were things we could never have found online."</p>
+                    <div class="testi-user">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=150" alt="Elena R." class="testi-avatar">
+                        <div class="user-info">
+                            <h4>Elena Rodriguez</h4>
+                            <p>Madrid, Spain</p>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Travel Blog -->
+    <section class="blog" id="blog">
+        <div class="container">
+            <div class="section-title reveal">
+                <span>Travel Insights</span>
+                <h2>Latest From Our Journal</h2>
+            </div>
+
+            <div class="blog-grid">
+                <div class="blog-card reveal delay-1">
+                    <div class="blog-img">
+                        <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&q=80&w=800" alt="Packing Guide" loading="lazy">
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="ph ph-calendar"></i> Oct 12, 2023</span>
+                            <span><i class="ph ph-folder"></i> Tips & Guides</span>
+                        </div>
+                        <h3 class="blog-title">The Ultimate Luxury Packing List for a European Summer</h3>
+                        <a href="#" class="read-more">Read Article <i class="ph ph-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="blog-card reveal delay-2">
+                    <div class="blog-img">
+                        <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&q=80&w=800" alt="Resort" loading="lazy">
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="ph ph-calendar"></i> Sep 28, 2023</span>
+                            <span><i class="ph ph-folder"></i> Reviews</span>
+                        </div>
+                        <h3 class="blog-title">Top 5 Overwater Bungalows in the Maldives Reviewed</h3>
+                        <a href="#" class="read-more">Read Article <i class="ph ph-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="blog-card reveal delay-3">
+                    <div class="blog-img">
+                        <img src="https://images.unsplash.com/photo-1488085061387-422e29b40080?auto=format&fit=crop&q=80&w=800" alt="Travel" loading="lazy">
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="ph ph-calendar"></i> Sep 15, 2023</span>
+                            <span><i class="ph ph-folder"></i> Inspiration</span>
+                        </div>
+                        <h3 class="blog-title">Why Slow Travel is the New Standard for Luxury</h3>
+                        <a href="#" class="read-more">Read Article <i class="ph ph-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter reveal">
+        <div class="container">
+            <div class="nl-container">
+                <h2>Join Our Private Travel Club</h2>
+                <p>Subscribe to receive exclusive access to unlisted itineraries, VIP hotel perks, and early bird luxury offers.</p>
+                <form class="nl-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="footer-logo">
+                        <i class="ph-fill ph-paper-plane-tilt"></i>
+                        RoyTravel
+                    </a>
+                    <p class="footer-about">Creating bespoke, unforgettable journeys for discerning travelers. We transform your travel dreams into meticulously planned realities.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="ph-fill ph-instagram-logo"></i></a>
+                        <a href="#"><i class="ph-fill ph-facebook-logo"></i></a>
+                        <a href="#"><i class="ph-fill ph-twitter-logo"></i></a>
+                        <a href="#"><i class="ph-fill ph-linkedin-logo"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#destinations">Destinations</a></li>
+                        <li><a href="#tours">Packages</a></li>
+                        <li><a href="#blog">Travel Blog</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-title">Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Booking Policy</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Travel Insurance</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-title">Contact Us</h4>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="ph-fill ph-map-pin"></i>
+                            <span>R866+38R Agartala, Tripura<br>Tripura, Agt 799001</span>
+                        </li>
+                        <li>
+                            <i class="ph-fill ph-phone"></i>
+                            <span>+91 89743 56330<br><small>24/7 Concierge Support</small></span>
+                        </li>
+                        <li>
+                            <i class="ph-fill ph-envelope"></i>
+                            <span>concierge@roytravel.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 WanderNest Travels. All rights reserved.</p>
+                <div style="display:flex; gap: 15px;">
+                    <i class="ph-fill ph-stripe-logo" style="font-size:2rem; color:#A0AABF;"></i>
+                    <i class="ph-fill ph-paypal-logo" style="font-size:2rem; color:#A0AABF;"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Buttons -->
+    <a href="https://wa.me/1234567890" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+        <i class="ph-fill ph-whatsapp-logo"></i>
+    </a>
+    
+    <div class="back-to-top" id="back-to-top" aria-label="Scroll to Top">
+        <i class="ph ph-caret-up"></i>
+    </div>
+
+    <!-- ==========================================================================
+         JAVASCRIPT LOGIC
+         ========================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Preloader
+            const preloader = document.getElementById('preloader');
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    preloader.style.opacity = '0';
+                    preloader.style.visibility = 'hidden';
+                }, 500); // Slight delay for smoother UX
+            });
+
+            // 2. Custom Cursor
+            const dot = document.getElementById('cursor-dot');
+            const outline = document.getElementById('cursor-outline');
+            
+            // Only activate if not on a touch device
+            if (window.matchMedia("(pointer: fine)").matches) {
+                window.addEventListener('mousemove', (e) => {
+                    const posX = e.clientX;
+                    const posY = e.clientY;
+                    
+                    dot.style.left = `${posX}px`;
+                    dot.style.top = `${posY}px`;
+                    
+                    // Add slight delay to outline for smooth trailing effect
+                    setTimeout(() => {
+                        outline.style.left = `${posX}px`;
+                        outline.style.top = `${posY}px`;
+                    }, 50);
+                });
+
+                // Enlarge cursor on interactive elements
+                const interactives = document.querySelectorAll('a, button, input, select, .dest-card, .tour-card');
+                interactives.forEach(el => {
+                    el.addEventListener('mouseenter', () => {
+                        outline.style.transform = 'translate(-50%, -50%) scale(1.5)';
+                        outline.style.borderColor = 'var(--primary-gold)';
+                        outline.style.backgroundColor = 'rgba(212, 175, 55, 0.1)';
+                    });
+                    el.addEventListener('mouseleave', () => {
+                        outline.style.transform = 'translate(-50%, -50%) scale(1)';
+                        outline.style.backgroundColor = 'transparent';
+                    });
+                });
+            }
+
+            // 3. Sticky Navbar & Back to Top
+            const header = document.getElementById('header');
+            const backToTop = document.getElementById('back-to-top');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+
+                if (window.scrollY > 500) {
+                    backToTop.classList.add('active');
+                } else {
+                    backToTop.classList.remove('active');
+                }
+            });
+
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // 4. Dark Mode Toggle
+            const themeBtn = document.getElementById('theme-btn');
+            const body = document.body;
+            const icon = themeBtn.querySelector('i');
+
+            // Check local storage for theme
+            if (localStorage.getItem('theme') === 'dark') {
+                body.classList.add('dark-mode');
+                icon.classList.replace('ph-moon', 'ph-sun');
+            }
+
+            themeBtn.addEventListener('click', () => {
+                body.classList.toggle('dark-mode');
+                
+                if (body.classList.contains('dark-mode')) {
+                    icon.classList.replace('ph-moon', 'ph-sun');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    icon.classList.replace('ph-sun', 'ph-moon');
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+
+            // 5. Scroll Reveal Animation using Intersection Observer
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target); // Unobserve after revealing once
+                    }
+                });
+            }, {
+                root: null,
+                threshold: 0.15,
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // 6. Animated Counters
+            const counters = document.querySelectorAll('.stat-number');
+            let counted = false;
+
+            const counterObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !counted) {
+                        counters.forEach(counter => {
+                            const updateCount = () => {
+                                const target = +counter.getAttribute('data-target');
+                                const count = +counter.innerText.replace(/,/g, '');
+                                const inc = target / 50; // Speed of counting
+
+                                if (count < target) {
+                                    counter.innerText = Math.ceil(count + inc).toLocaleString();
+                                    setTimeout(updateCount, 40);
+                                } else {
+                                    // Add formatting (e.g. +, k) based on logic
+                                    if(target === 10000) counter.innerText = '10,000+';
+                                    else if(target === 98) counter.innerText = '98%';
+                                    else counter.innerText = target + '+';
+                                }
+                            };
+                            updateCount();
+                        });
+                        counted = true;
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            const statsSection = document.getElementById('counter-section');
+            if (statsSection) counterObserver.observe(statsSection);
+
+        });
+    </script>
+</body>
+</html>
